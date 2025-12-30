@@ -18,3 +18,16 @@ document.querySelector("#loginForm").addEventListener("submit", async (e) => {
     window.location.href = "index.html";
   }
 });
+
+// লগইন রুট
+app.post("/api/login", async (req, res) => {
+  const { email, password } = req.body;
+  const user = await User.findOne({ email });
+
+  if (user && (await bcrypt.compare(password, user.password))) {
+    res.json({ message: "Login success!", userId: user._id });
+  } else {
+    res.status(401).json({ error: "Invalid credentials" });
+  }
+});
+
